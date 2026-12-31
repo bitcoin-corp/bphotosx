@@ -664,7 +664,7 @@
   /* ---------- the photo page ---------- */
 
   let current = -1, usdPerBsv = null;
-  fetch('https://api.whatsonchain.com/v1/bsv/main/exchangerate').then((r) => r.json()).then((j) => { if (j && j.rate > 0) usdPerBsv = j.rate; }).catch(() => {});
+  fetch('/api/rate').then((r) => r.json()).then((j) => { if (j && j.rate > 0) usdPerBsv = j.rate; }).catch(() => {});
   const feeText = (sats) => {
     const usd = usdPerBsv ? (sats / 1e8) * usdPerBsv : null;
     return usd != null ? `${usd < 0.01 ? 'under 1 cent' : `about $${usd.toFixed(2)}`}, ${sats.toLocaleString()} sats` : `about ${sats.toLocaleString()} sats`;
